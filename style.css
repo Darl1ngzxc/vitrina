@@ -1,0 +1,304 @@
+:root {
+    --surface-0: #05070C;
+    --surface-1: #0A0D12;
+    --surface-2: #0F131C;
+    --surface-3: #161D2B;
+    --surface-4: #1E2636;
+    --accent: #38BDF8;
+    --accent-muted: #2563EB;
+    --success: #6EE7B7;
+    --error: #EF4444;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--surface-0);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+}
+
+#instruction-screen, #result-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.instruction-content, .result-content {
+    background: var(--surface-2);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-md);
+    text-align: center;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: var(--spacing-lg);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(20px, 3vw, 28px);
+    margin-bottom: var(--spacing-md);
+}
+
+h3 {
+    font-size: clamp(16px, 2vw, 20px);
+    margin-bottom: var(--spacing-sm);
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--surface-0);
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--accent-muted);
+    transform: translateY(-2px);
+}
+
+#game-screen {
+    padding: var(--spacing-lg);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.left-section, .right-section {
+    background: var(--surface-1);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+}
+
+.storage-zones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.zone {
+    position: relative;
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    cursor: pointer;
+    transition: all 0.3s;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+}
+
+.zone img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: var(--spacing-xs);
+}
+
+.zone span {
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.zone.drag-over {
+    border-color: var(--accent);
+    background: var(--surface-3);
+}
+
+.zone.correct {
+    border-color: var(--success);
+    background: rgba(110, 231, 183, 0.1);
+}
+
+.zone.incorrect {
+    border-color: var(--error);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.showcase {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--spacing-lg);
+}
+
+.showcase-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.showcase-items {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-md);
+    padding-top: 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    row-gap: 32px;
+    align-content: flex-start;
+    align-items: end;
+    z-index: 2;
+}
+
+.showcase.drag-over {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.current-drug-container {
+    background: var(--surface-2);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+}
+
+#current-drug {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.drug-card {
+    background: var(--surface-3);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    cursor: grab;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.drug-card:active {
+    cursor: grabbing;
+}
+
+.drug-card img {
+    display: block;
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.drug-card.dragging {
+    opacity: 0.5;
+}
+
+.showcase-items .drug-card {
+    display: flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+    height: 75px;
+    cursor: default;
+}
+
+.showcase-items .drug-card.placed {
+    background: transparent !important;
+    padding: 0;
+    pointer-events: none;
+}
+
+.showcase-items .drug-card.flash-correct,
+.showcase-items .drug-card.flash-incorrect {
+    color: var(--success);
+}
+
+.showcase-items .drug-card.flash-incorrect {
+    color: var(--error);
+}
+
+.showcase-items .drug-card.flash-correct img,
+.showcase-items .drug-card.flash-incorrect img {
+    border-radius: 3px;
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+    box-shadow: 0 0 8px color-mix(in srgb, currentColor 40%, transparent);
+    animation: placement-feedback 900ms ease-out forwards;
+}
+
+@keyframes placement-feedback {
+    0%, 30% {
+        outline-color: currentColor;
+        box-shadow: 0 0 8px color-mix(in srgb, currentColor 40%, transparent);
+    }
+    100% {
+        outline-color: transparent;
+        box-shadow: 0 0 8px transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .showcase-items .drug-card.flash-correct img,
+    .showcase-items .drug-card.flash-incorrect img {
+        animation: none;
+    }
+}
+
+.showcase-items .drug-card img {
+    max-width: 75px !important;
+    max-height: 75px !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+#result-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор раскладки препаратов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="instruction-screen" class="screen active">
+        <div class="instruction-content">
+            <h1>Симулятор раскладки препаратов</h1>
+            <p>Перетащите каждый препарат в соответствующую зону хранения или на витрину</p>
+            <button id="start-btn" class="btn-primary">Начать</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="layout">
+            <div class="left-section">
+                <h2>Зоны хранения</h2>
+                <div class="storage-zones">
+                    <div class="zone" data-zone="От температуры">
+                        <img src="box.png" alt="box">
+                        <span>От температуры</span>
+                    </div>
+                    <div class="zone" data-zone="Средства для лечения горла">
+                        <img src="box.png" alt="box">
+                        <span>Средства для лечения горла</span>
+                    </div>
+                    <div class="zone" data-zone="Противовирусные">
+                        <img src="box.png" alt="box">
+                        <span>Противовирусные</span>
+                    </div>
+                    <div class="zone" data-zone="Изделия медицинского назначения">
+                        <img src="box.png" alt="box">
+                        <span>Изделия медицинского назначения</span>
+                    </div>
+                    <div class="zone" data-zone="Рецептурные препараты">
+                        <img src="box.png" alt="box">
+                        <span>Рецептурные препараты</span>
+                    </div>
+                    <div class="zone" data-zone="Холодильник">
+                        <img src="box.png" alt="box">
+                        <span>Холодильник</span>
+                    </div>
+                    <div class="zone" data-zone="БАД">
+                        <img src="box.png" alt="box">
+                        <span>БАД</span>
+                    </div>
+                    <div class="zone" data-zone="Противоаллергическое">
+                        <img src="box.png" alt="box">
+                        <span>Противоаллергическое</span>
+                    </div>
+                    <div class="zone" data-zone="Мази от насморка">
+                        <img src="box.png" alt="box">
+                        <span>Мази от насморка</span>
+                    </div>
+                    <div class="zone" data-zone="Внутреннего применения">
+                        <img src="box.png" alt="box">
+                        <span>Внутреннего применения</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-section">
+                <h2>Витрина от насморка</h2>
+                <div class="showcase" id="showcase">
+                    <img src="витрина.jpg" alt="витрина" class="showcase-bg">
+                    <div class="showcase-items" id="showcase-items"></div>
+                </div>
+
+                <div class="current-drug-container">
+                    <h3>Текущий препарат:</h3>
+                    <div id="current-drug"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <div class="result-content">
+            <h1>Результаты</h1>
+            <p id="result-text"></p>
+            <button id="restart-btn" class="btn-primary">Начать заново</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
