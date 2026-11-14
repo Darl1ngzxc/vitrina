@@ -254,6 +254,11 @@ p {
     pointer-events: none;
 }
 
+.showcase-items .drug-card.placed[draggable="true"] {
+    pointer-events: auto;
+    cursor: grab;
+}
+
 .showcase-items .drug-card.flash-correct,
 .showcase-items .drug-card.flash-incorrect {
     color: var(--success);

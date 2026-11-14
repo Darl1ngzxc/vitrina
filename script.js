@@ -56,6 +56,11 @@ function startGame() {
 
 function loadNextDrug() {
     if (currentDrugIndex >= drugs.length) {
+        currentDrugContainer.innerHTML = '';
+        if (Array.from(showcaseItems.children).some(card => card.draggable)) {
+            currentDrugContainer.textContent = 'Переложите товары, ошибочно оставленные на витрине, в нужные коробки.';
+            return;
+        }
         showResults();
         return;
     }
@@ -96,6 +101,7 @@ function handleDragStart(e) {
 
 function handleDragEnd(e) {
     e.currentTarget.classList.remove('dragging');
+    draggedElement = null;
 }
 
 zones.forEach(zone => {
@@ -130,6 +136,7 @@ function handleDrop(e) {
     const zoneName = zone.dataset.zone;
 
     const isCorrect = drug.correctZone === zoneName;
+    const fromShowcase = draggedElement.classList.contains('placed');
 
     if (isCorrect) {
         score++;
@@ -147,8 +154,13 @@ function handleDrop(e) {
         }, 1000);
     }
 
-    draggedElement.remove();
+    if (!fromShowcase || isCorrect) draggedElement.remove();
     draggedElement = null;
+
+    if (fromShowcase) {
+        if (currentDrugIndex >= drugs.length) loadNextDrug();
+        return;
+    }
 
     currentDrugIndex++;
     setTimeout(loadNextDrug, 1000);
@@ -158,14 +170,12 @@ function handleDropShowcase(e) {
     // Не перехватываем сброс, если он пришёл от зоны витрины (она сама обрабатывает drop)
     if (e.target.closest('.zone')) return;
 
-    // Сброс вне витрины и препарат уже размещён — игнорируем
-    if (draggedElement && draggedElement.classList.contains('placed')) return;
-
     e.preventDefault();
     e.stopPropagation();
     e.currentTarget.classList.remove('drag-over');
 
     if (!draggedElement) return;
+    if (draggedElement.classList.contains('placed')) return;
 
     const card = draggedElement;
     const drugName = card.dataset.drugName;
@@ -177,10 +187,7 @@ function handleDropShowcase(e) {
         score++;
     }
 
-    const clonedCard = draggedElement.cloneNode(true);
-    clonedCard.draggable = false;
-    clonedCard.style.cursor = 'default';
-    clonedCard.classList.remove('dragging');
+    const clonedCard = createDrugCard(drug);
 
     const img = clonedCard.querySelector('img');
     const originalWidth = parseInt(img.style.width);
@@ -201,7 +208,7 @@ function handleDropShowcase(e) {
 function flashShowcase(card, isCorrect) {
     if (!card) return;
 
-    card.draggable = false;
+    card.draggable = !isCorrect;
     card.classList.add('placed');
     card.classList.add(isCorrect ? 'flash-correct' : 'flash-incorrect');
 
